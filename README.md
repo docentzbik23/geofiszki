@@ -1,4 +1,4 @@
-# GeoFiszki — wersja 77 (wiedza branżowa)
+# GeoFiszki — wersja 78 (wiedza branżowa)
 
 Aplikacja PWA do nauki na egzamin na uprawnienia geologiczne kategorii V i VII.
 
@@ -26,4 +26,4 @@ Koncesje, projekty robót geologicznych, mechanika gruntów, parametry efektywne
 
 Materiały służą do nauki, nie zastępują aktualnych aktów prawnych ani badań projektowych. Pytania niepewne i historyczne wymagają uwzględnienia objaśnień. Typowe parametry gruntów mają charakter orientacyjny. Biblioteka obejmuje również starsze akty. Nie przeprowadzono ponownego pełnego audytu prawnego ani testu przeglądarkowego w ramach tej aktualizacji README.
 
-W tym pakiecie zmieniono wyłącznie dokumentację README; kod i dane pochodzą bez zmian z wersji 77.
+W wersji 78 losowanie dotyczy wyłącznie fiszek. Testy ABC zachowują kolejność numerów, również po filtrowaniu. Dane pozostają bez zmian.

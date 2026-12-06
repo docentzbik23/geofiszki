@@ -17,12 +17,13 @@ function switchMode(m){
  document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));
  document.querySelectorAll('.exam-filter').forEach(e=>e.hidden=m!=='exam');
  $('source').disabled=m==='exam';
+ $('order').disabled=m==='exam'||m==='library';
  filter();
 }
 function filter(reset=true){if(reset)idx=0;revealed=false;graded=false;selected=new Set();let pool=mode==='exam'?exams:mode==='review'?[...laws,...exams].filter(q=>progress[key(q)]==='missed'):laws;
  const src=$('source').value,term=$('search').value.trim().toLocaleLowerCase('pl');
  pool=pool.filter(q=>{if(mode!=='exam'&&src!=='all'&&(src==='branzowa'? !String(q.id).startsWith('br77-'):q.source!==src))return false;if(mode==='exam'&&$('part').value!=='all'&&q.part!==$('part').value)return false;if(mode==='exam'&&$('status').value!=='all'&&q.status!==$('status').value)return false;return !term||[q.front,q.back,q.question,q.reference,q.topic,q.note,q.legal,...Object.values(q.options||{})].join(' ').toLocaleLowerCase('pl').includes(term)});
- if($('order').value==='random'){for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}}list=pool;render()}
+ if(mode==='exam'){pool.sort((a,b)=>Number(a.id)-Number(b.id));}else if($('order').value==='random'){const positions=pool.map((q,i)=>q.kind==='law'?i:-1).filter(i=>i>=0);for(let i=positions.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const x=positions[i],y=positions[j];[pool[x],pool[y]]=[pool[y],pool[x]];}}list=pool;render()}
 function next(){idx=Math.min(idx+1,list.length);revealed=false;graded=false;selected.clear();render()}
 function prev(){idx=Math.max(0,idx-1);revealed=false;graded=false;selected.clear();render()}
 function mark(v){const q=list[idx];if(!q)return;progress[key(q)]=v;save();updateMetrics();next()}
