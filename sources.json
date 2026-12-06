@@ -1,7 +1,7 @@
 [
   {
     "id": "D20081227.pdf",
-    "name": "Ustawa środowiskowa",
+    "name": "Ustawa środowiskowa (starsza wersja)",
     "pages": 150
   },
   {
@@ -16,7 +16,7 @@
   },
   {
     "id": "D20111771.pdf",
-    "name": "Podziemne składowiska odpadów",
+    "name": "Podziemne składowiska odpadów (ARCHIWALNE – utraciło moc)",
     "pages": 13
   },
   {
@@ -56,7 +56,7 @@
   },
   {
     "id": "D20191839.pdf",
-    "name": "Przedsięwzięcia oddziałujące na środowisko",
+    "name": "Przedsięwzięcia oddziałujące na środowisko (akt podstawowy – z późn. zm.)",
     "pages": 17
   },
   {
@@ -76,7 +76,7 @@
   },
   {
     "id": "D20231756.pdf",
-    "name": "Kwalifikacje w zakresie geologii",
+    "name": "Kwalifikacje w zakresie geologii (ARCHIWALNE – utraciło moc)",
     "pages": 10
   },
   {
@@ -86,22 +86,82 @@
   },
   {
     "id": "PGiG.pdf",
-    "name": "Prawo geologiczne i górnicze",
+    "name": "Prawo geologiczne i górnicze (dotychczasowy PDF)",
     "pages": 258
   },
   {
     "id": "PB.pdf",
-    "name": "Prawo budowlane",
+    "name": "Prawo budowlane (dotychczasowy PDF)",
     "pages": 176
   },
   {
     "id": "POŚ.pdf",
-    "name": "Prawo ochrony środowiska",
+    "name": "Prawo ochrony środowiska (dotychczasowy PDF)",
     "pages": 354
   },
   {
     "id": "PW.pdf",
-    "name": "Prawo wodne",
+    "name": "Prawo wodne (dotychczasowy PDF)",
     "pages": 436
+  },
+  {
+    "id": "D20150987.pdf",
+    "name": "Dokumentacja geologiczna złoża kopaliny (Dz.U. 2015 poz. 987)",
+    "pages": 34
+  },
+  {
+    "id": "D20120511.pdf",
+    "name": "Projekty zagospodarowania złóż (Dz.U. 2012 poz. 511)",
+    "pages": 3
+  },
+  {
+    "id": "D20210998.pdf",
+    "name": "Operat ewidencyjny i zmiany zasobów (Dz.U. 2021 poz. 998)",
+    "pages": 17
+  },
+  {
+    "id": "D20260069.pdf",
+    "name": "Prawo geologiczne i górnicze – tekst jednolity 2026",
+    "pages": 139
+  },
+  {
+    "id": "D20260524.pdf",
+    "name": "Prawo budowlane – tekst jednolity 2026",
+    "pages": 95
+  },
+  {
+    "id": "D20261335.pdf",
+    "name": "Prawo wodne – tekst jednolity 2026",
+    "pages": 225
+  },
+  {
+    "id": "D20261453.pdf",
+    "name": "Prawo ochrony środowiska – tekst jednolity 2026",
+    "pages": 189
+  },
+  {
+    "id": "D20260249.pdf",
+    "name": "Kwalifikacje w zakresie geologii – rozporządzenie 2026",
+    "pages": 11
+  },
+  {
+    "id": "D20261414.pdf",
+    "name": "Podziemne składowiska odpadów – rozporządzenie 2026",
+    "pages": 6
+  },
+  {
+    "id": "D20260706.pdf",
+    "name": "Przedsięwzięcia oddziałujące na środowisko – nowelizacja 2026",
+    "pages": 2
+  },
+  {
+    "id": "D20260670.pdf",
+    "name": "Ustawa środowiskowa – tekst jednolity 2026",
+    "pages": 78
+  },
+  {
+    "id": "D2026000129201.pdf",
+    "name": "Dokumentacja geologiczno-inwestycyjna złóż węglowodorów (Dz.U. 2026 poz. 1292)",
+    "pages": 21
   }
 ]
