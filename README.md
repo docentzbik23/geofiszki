@@ -27,3 +27,5 @@ Koncesje, projekty robót geologicznych, mechanika gruntów, parametry efektywne
 Materiały służą do nauki, nie zastępują aktualnych aktów prawnych ani badań projektowych. Pytania niepewne i historyczne wymagają uwzględnienia objaśnień. Typowe parametry gruntów mają charakter orientacyjny. Biblioteka obejmuje również starsze akty. Nie przeprowadzono ponownego pełnego audytu prawnego ani testu przeglądarkowego w ramach tej aktualizacji README.
 
 W wersji 78 losowanie dotyczy wyłącznie fiszek. Testy ABC zachowują kolejność numerów, również po filtrowaniu. Dane pozostają bez zmian.
+
+Wersja v79: widoczny numer wersji, wymuszenie kolejności ABC i aktualizacja cache.

@@ -9,6 +9,7 @@ function pageOf(q){const m=(q.reference||'').match(/s\.\s*(\d+)\s*PDF/i);return 
 function btn(text,style,handler){const b=document.createElement('button');b.textContent=text;b.className=style||'';b.onclick=handler;$('actions').append(b)}
 function updateMetrics(){$('lawCount').textContent=laws.length;$('metricLaws').textContent=laws.length;$('metricExam').textContent=exams.length;$('metricDocs').textContent=sources.length+4;$('metricKnown').textContent=Object.values(progress).filter(v=>v==='known').length}
 // Każdy tryb zapamiętuje własne wyszukiwanie. Filtr fiszek nie ogranicza testów ABC.
+let flashOrder='random';
 const searchByMode={law:'',exam:'',write:'',review:'',library:''};
 function switchMode(m){
  searchByMode[mode]=$('search').value;
@@ -18,12 +19,13 @@ function switchMode(m){
  document.querySelectorAll('.exam-filter').forEach(e=>e.hidden=m!=='exam');
  $('source').disabled=m==='exam';
  $('order').disabled=m==='exam'||m==='library';
+ $('order').value=m==='exam'?'ordered':flashOrder;
  filter();
 }
 function filter(reset=true){if(reset)idx=0;revealed=false;graded=false;selected=new Set();let pool=mode==='exam'?exams:mode==='review'?[...laws,...exams].filter(q=>progress[key(q)]==='missed'):laws;
  const src=$('source').value,term=$('search').value.trim().toLocaleLowerCase('pl');
  pool=pool.filter(q=>{if(mode!=='exam'&&src!=='all'&&(src==='branzowa'? !String(q.id).startsWith('br77-'):q.source!==src))return false;if(mode==='exam'&&$('part').value!=='all'&&q.part!==$('part').value)return false;if(mode==='exam'&&$('status').value!=='all'&&q.status!==$('status').value)return false;return !term||[q.front,q.back,q.question,q.reference,q.topic,q.note,q.legal,...Object.values(q.options||{})].join(' ').toLocaleLowerCase('pl').includes(term)});
- if(mode==='exam'){pool.sort((a,b)=>Number(a.id)-Number(b.id));}else if($('order').value==='random'){const positions=pool.map((q,i)=>q.kind==='law'?i:-1).filter(i=>i>=0);for(let i=positions.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const x=positions[i],y=positions[j];[pool[x],pool[y]]=[pool[y],pool[x]];}}list=pool;render()}
+ if(mode==='exam'){pool.sort((a,b)=>Number(a.id)-Number(b.id));}else if(flashOrder==='random'){const positions=pool.map((q,i)=>q.kind==='law'?i:-1).filter(i=>i>=0);for(let i=positions.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const x=positions[i],y=positions[j];[pool[x],pool[y]]=[pool[y],pool[x]];}}list=pool;render()}
 function next(){idx=Math.min(idx+1,list.length);revealed=false;graded=false;selected.clear();render()}
 function prev(){idx=Math.max(0,idx-1);revealed=false;graded=false;selected.clear();render()}
 function mark(v){const q=list[idx];if(!q)return;progress[key(q)]=v;save();updateMetrics();next()}
@@ -59,8 +61,8 @@ function render(){const card=$('card');$('actions').replaceChildren();$('modeLab
 }
 function renderLibrary(){const card=$('card');$('position').textContent=sources.length+4+' dokumentów';$('progressFill').style.width='0';const term=$('search').value.trim().toLocaleLowerCase('pl');const all=[...sources,...['Pytania_-_1cz.pdf','Pytania_-_2cz.pdf','Pytania_-_3cz.pdf','Pytania_-_4cz.pdf'].map((id,i)=>({id,name:'Pytania egzaminacyjne — część '+(i+1),pages:null}))];const filtered=all.filter(s=>(s.name+' '+s.id).toLocaleLowerCase('pl').includes(term));card.innerHTML=`<p class="search-note">Otwórz oryginalny PDF, aby wyszukać w nim frazę za pomocą Ctrl+F (na komputerze) lub wyszukiwarki przeglądarki. W trybie fiszek link „Otwórz PDF” prowadzi do wskazanej strony, jeśli jest znana.</p><div class="library-grid">${filtered.map(s=>`<div class="doc"><b>${escapeHTML(s.id.replace(/\.pdf$/i,''))} — ${escapeHTML(s.name)}</b><small>${escapeHTML(s.id)} ${s.pages?'· '+s.pages+' stron':''}</small><a href="${pdfURL(s.id)}" target="_blank" rel="noopener">Otwórz PDF ↗</a><a href="${pdfURL(s.id)}" download>Pobierz</a></div>`).join('')}</div>`}
 async function init(){try{const data=await Promise.all(['laws.json','questions.json','sources.json'].map(async p=>{const r=await fetch('./'+p);if(!r.ok)throw Error(p);return r.json()}));[laws,exams,sources]=data;laws=laws.map(x=>({...x,kind:'law'}));exams=exams.map(x=>({...x,kind:'exam'}));for(const s of sources){const o=document.createElement('option');o.value=s.id;o.textContent=s.name;$('source').append(o)}const b=document.createElement('option');b.value='branzowa';b.textContent='Wiedza branżowa – nowe fiszki';$('source').append(b);updateMetrics();switchMode('law')}catch(e){$('card').textContent='Nie można załadować danych. Uruchom stronę przez serwer HTTP lub opublikuj ją na HTTPS.';console.error(e)}}
-document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>switchMode(b.dataset.mode));for(const id of ['source','part','status','order'])$(id).onchange=()=>filter();$('search').oninput=()=>filter();$('reset').onclick=()=>filter();
+document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>switchMode(b.dataset.mode));for(const id of ['source','part','status'])$(id).onchange=()=>filter();$('order').onchange=()=>{if(mode!=='exam')flashOrder=$('order').value;filter()};$('search').oninput=()=>filter();$('reset').onclick=()=>filter();
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify({version:1,progress},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='geofiszki-postepy.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
 $('import').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!parsed.progress||typeof parsed.progress!=='object')throw Error('format');progress={...progress,...parsed.progress};save();updateMetrics();filter();alert('Postępy zaimportowane')}catch{alert('Nieprawidłowy plik')}e.target.value=''};
 let installEvent;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;$('install').hidden=false});$('install').onclick=async()=>{if(installEvent){installEvent.prompt();await installEvent.userChoice;installEvent=null;$('install').hidden=true}};
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(console.warn);init();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js?v=79',{updateViaCache:'none'}).catch(console.warn);init();
